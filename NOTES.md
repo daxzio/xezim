@@ -22,6 +22,9 @@ in [docs/user-guide.md](docs/user-guide.md); building and contributing are in
   element writes, literal array slice assignments, real accumulators and
   bare `randomize()` calls also stay in bytecode for supported shapes.
 
+- A constraint may again read an inherited member when the class extends a
+  type parameter or a typedef name. Such a design stopped with "Undeclared
+  identifier" (§8.13, §8.25, §18.3).
 - Associative arrays preserve nested struct defaults, copy associative
   members by value and share storage between union fields. Wide indices
   retain their high bits, and X/Z conversion follows the declared index
