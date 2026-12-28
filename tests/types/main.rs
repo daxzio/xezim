@@ -599,6 +599,7 @@ mod ch6_typedef_params;
 mod enum_ch6_semantics;
 mod member_select_width;
 mod cast_operand_width;
+mod constraint_unresolved_base;
 mod inlined_name_widths;
 mod packed_field_select_range;
 mod member_chain_width;
