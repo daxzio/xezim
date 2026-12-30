@@ -170,6 +170,16 @@ impl WaveSuppressor {
     }
 }
 
+/// One scope or variable name as a wave file carries it: a name whose dots are
+/// its own (§5.6.1) is written escaped, `\u.q`, so that a reader does not take
+/// it for a path.
+pub(super) fn wave_name(name: &str) -> std::borrow::Cow<'_, str> {
+    match sv_parser::escaped_names::display_name(name) {
+        std::borrow::Cow::Owned(own) => std::borrow::Cow::Owned(format!("\\{own}")),
+        same => same,
+    }
+}
+
 impl Simulator {
     // ═══════════════════════════════════════════════════════════════
     // VCD dump support ($dumpfile / $dumpvars)
@@ -1103,7 +1113,7 @@ impl Simulator {
                     .or_insert_with(ScopeNode::new);
             }
             node.signals.push(VcdVar {
-                leaf: leaf.to_string(),
+                leaf: wave_name(leaf).into_owned(),
                 width,
                 id,
                 kind,
@@ -1149,7 +1159,7 @@ impl Simulator {
 
         // Emit VCD scopes recursively
         fn emit_scope(w: &mut impl Write, name: &str, node: &ScopeNode) {
-            let _ = writeln!(w, "$scope module {} $end", name);
+            let _ = writeln!(w, "$scope module {} $end", wave_name(name));
             for v in &node.signals {
                 emit_var(w, v);
             }
@@ -1905,7 +1915,7 @@ impl Simulator {
                 let mut mid = "m0".to_string();
                 for part in &parts[..parts.len() - 1] {
                     path.push('/');
-                    path.push_str(part);
+                    path.push_str(&wave_name(part));
                     mid = if let Some(existing) = module_map.get(&path) {
                         existing.clone()
                     } else {
@@ -1915,9 +1925,9 @@ impl Simulator {
                         m
                     };
                 }
-                (mid, parts[parts.len() - 1].to_string())
+                (mid, wave_name(parts[parts.len() - 1]).into_owned())
             } else {
-                ("m0".to_string(), (*name).to_string())
+                ("m0".to_string(), wave_name(name).into_owned())
             };
 
             // Kind is read from the name's OWN table entry (a real/event is
@@ -2620,6 +2630,7 @@ impl Simulator {
                     .entry(part.to_string())
                     .or_insert_with(FstNode::new);
             }
+            let leaf = wave_name(leaf);
             let display_name = match kind {
                 VcdVarKind::Real | VcdVarKind::Event => leaf.to_string(),
                 _ => match self.dump_var_range(name, width) {
@@ -2666,7 +2677,7 @@ impl Simulator {
                     .or_else(|| defs.get(&format!("{top}.{rel}")))
                     .map_or("", String::as_str)
             };
-            let _ = header.scope(name, component, FstScopeType::Module);
+            let _ = header.scope(&*wave_name(name), component, FstScopeType::Module);
             for (leaf, width, tbl_id, signal_type, var_type, is_event) in &node.signals {
                 // Aliased nets (same signal_table id) reuse one FST id.
                 let alias = id_to_fst.get(tbl_id).copied();

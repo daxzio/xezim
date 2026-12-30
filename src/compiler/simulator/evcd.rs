@@ -385,6 +385,7 @@ impl Simulator {
                     None => port.width.to_string(),
                 };
                 let leaf = port.name.rsplit('.').next().unwrap_or(&port.name);
+                let leaf = super::waveforms::wave_name(leaf);
                 header.push_str(&format!("$var port {size} <{} {leaf} $end\n", ports.len()));
                 ports.push(port);
             }

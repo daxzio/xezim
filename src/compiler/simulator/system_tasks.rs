@@ -4412,7 +4412,7 @@ impl Simulator {
                             // consumes NO argument, so it must not be gated on
                             // one being available — `$display("%m")` printed
                             // nothing at all (issue #25).
-                            result.push_str(&self.m_path());
+                            result.push_str(&sv_parser::escaped_names::display_name(&self.m_path()));
                         }
                         'l' | 'L' => {
                             // §21.2.1 / §33.7: library.cell binding of the

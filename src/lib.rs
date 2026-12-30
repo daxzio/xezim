@@ -266,6 +266,8 @@ fn design_cache_key_for(
     hash.bytes(&[sv_parser::strict_checks() as u8]);
     // §5.6.1, §23.6: distinguish escaped ports from hierarchical paths.
     hash.text("escaped-port-path-resolution-v1");
+    // §5.6.1: an escaped name that spells a path has storage of its own.
+    hash.text("escaped-dotted-names-v1");
     hash.text("class-arguments-v1");
     // Revalidate constructor arguments and refresh packed port layouts and folded $itor.
     hash.text("constructor-arguments-packed-port-layout-itor-v1");

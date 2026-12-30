@@ -137,6 +137,7 @@ mod simulation_stack;
 mod display_null_argument;
 
 mod percent_p_string_property;
+mod vpi_escaped_dotted_name;
 mod vpi_put_through_assign;
 mod vpi_put_batch;
 

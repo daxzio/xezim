@@ -26,6 +26,7 @@ mod dump_merged_sv_library_dedup;
 mod dump_merged_sv_top_pruning;
 mod duplicate_package_definition;
 mod duplicate_definition_warning;
+mod escaped_dotted_names;
 mod expression_port_actuals;
 mod final_blocks_hierarchy;
 mod flat_actual_struct_port;

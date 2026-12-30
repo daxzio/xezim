@@ -1638,6 +1638,14 @@ pub(crate) extern "C" fn vpi_handle_by_name(
         .to_string();
 
     let handle = try_active_sim("vpi_handle_by_name", |sim| {
+        // §5.6.1: `t.\u.q ` names the net `\u.q ` of `t`, `t.u.q` the net `q`
+        // of the instance `u`.
+        if let Some(flat) = sv_parser::escaped_names::flat_path(&full_name) {
+            let handle = find_by_name(sim, &flat, scope);
+            if !handle.is_null() {
+                return handle;
+            }
+        }
         let handle = find_by_name(sim, &full_name, scope);
         // A design without SystemVerilog sources has VHDL names only, which
         // match in any case (IEEE 1076-2008 §15.4.2) and are kept in lower case.
@@ -2182,7 +2190,7 @@ pub extern "C" fn vpi_get_str(
     };
     if let Some(r) = model {
         return match r {
-            Some(s) => vpi_model::str_result(&s),
+            Some(s) => vpi_model::str_result(&sv_parser::escaped_names::display_name(&s)),
             None => std::ptr::null_mut(),
         };
     }
@@ -2222,7 +2230,7 @@ pub extern "C" fn vpi_get_str(
         pool.0 = (slot + 1) % 8;
         let buf = &mut pool.1[slot];
         buf.clear();
-        buf.extend_from_slice(s.as_bytes());
+        buf.extend_from_slice(sv_parser::escaped_names::display_name(&s).as_bytes());
         buf.push(0);
         buf.as_mut_ptr() as *mut libc::c_char
     })
