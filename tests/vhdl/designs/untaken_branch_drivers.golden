@@ -1,0 +1,5 @@
+untaken_branch_drivers.vhd:113:5:@20ns:(report note): lit 'X' gen 'X' els 'X' late 'X'
+untaken_branch_drivers.vhd:115:5:@20ns:(report note): nest 'X' cas 'X' lop 'X' tr 'X'
+untaken_branch_drivers.vhd:117:5:@20ns:(report note): prc 'X' cond 'X' inner 'X' single '0'
+untaken_branch_drivers.vhd:119:5:@20ns:(report note): elem 1X11 slic 1XX1 dyn XXXX nul 1111 shft H1H1
+untaken_branch_drivers.vhd:121:5:@20ns:(report note): rec '1''X' dflt '1'

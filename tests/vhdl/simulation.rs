@@ -283,6 +283,14 @@ fn element_drivers() {
     check("element_drivers");
 }
 
+/// §14.7.2: a process has a driver for every signal it assigns, also in a
+/// branch whose condition is static and never true: assignments in nested
+/// statements, through procedures, of parts, and of a port with a default.
+#[test]
+fn untaken_branch_drivers() {
+    check("untaken_branch_drivers");
+}
+
 /// Whole-vector and element assignments to the fields of a record signal
 /// in one cycle, the later one winning (§10.5.2.2), with a delayed
 /// transaction between them; `(others => x)` aggregates (§9.3.3.3)
